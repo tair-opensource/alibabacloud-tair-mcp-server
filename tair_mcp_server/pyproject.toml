@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alibabacloud-tair-mcp-server"
+version = "0.1.1"
+description = "MCP server with Redis/Tair command tools and performance benchmark tools for Alibaba Cloud"
+requires-python = ">=3.12"
+readme = { file = "README.md", content-type = "text/markdown" }
+dependencies = [
+  "valkey>=6.1.1",
+  "numpy>=1.24",
+  "click>=8.1",
+  "python-dotenv>=1.0",
+  "mcp>=1.0.0",
+  "resp-benchmark>=0.2.1",
+]
+
+[project.scripts]
+tair-mcp-server = "tair_mcp_server.main:cli"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tair_mcp_server*"]
+
+[tool.uv]
+package = true
+index-url = "https://pypi.org/simple"
