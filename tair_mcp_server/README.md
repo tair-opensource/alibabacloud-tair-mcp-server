@@ -94,6 +94,31 @@ Replace the connection details with your actual Tair/Redis credentials.
 ### Performance Benchmarking Tools
 * `benchmark_set`, `benchmark_get`, `benchmark_hset`, `benchmark_hget`, `benchmark_lpush`, `benchmark_lpop`, `benchmark_sadd`, `benchmark_spop`, `benchmark_zadd`, `benchmark_zrange`, `benchmark_exhset`, `benchmark_exhget`
 
+### Big Key / Hot Key Scenario Tools
+* `generate_bigkey_scenario`, `scan_bigkeys`, `generate_hotkey_scenario`, `scan_hotkeys`, `cleanup_scenario_keys`
+
+## End-to-End Big Key / Hot Key Workflow
+
+Use the following sequence in a test instance to get a full experience:
+
+1. Generate scenario data
+   - Big key: call `generate_bigkey_scenario` with a test prefix like `mcp:scenario:bigkey:`.
+   - Hot key: call `generate_hotkey_scenario` and use a dedicated key such as `mcp:scenario:hotkey:main`.
+2. Scan and identify
+   - Big key detection: call `scan_bigkeys` with a specific `match` prefix.
+   - Hot key detection: call `scan_hotkeys` with the same prefix.
+3. Validate metrics
+   - Check `metrics.top_bigkeys`, `metrics.top_hotkeys`, and thresholds in the tool response.
+4. Cleanup
+   - Run `cleanup_scenario_keys` with `dry_run=true`, then run again with `dry_run=false`.
+
+## Safety Notes
+
+- These scenario tools are intended for test environments by default.
+- `safe_mode` is enabled by default for generation and scan tools to reduce accidental impact.
+- In `safe_mode`, wildcard-only scans (for example `match=*`) are blocked and explicit prefixes are required.
+- Avoid running high-load scenario generation on production instances.
+
 ## Configuration Options
 
 ### Environment Variables

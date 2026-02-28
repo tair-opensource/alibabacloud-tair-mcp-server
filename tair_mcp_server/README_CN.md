@@ -94,6 +94,31 @@ uv pip install -e .
 ### 性能测试工具
 * `benchmark_set`, `benchmark_get`, `benchmark_hset`, `benchmark_hget`, `benchmark_lpush`, `benchmark_lpop`, `benchmark_sadd`, `benchmark_spop`, `benchmark_zadd`, `benchmark_zrange`, `benchmark_exhset`, `benchmark_exhget`
 
+### 大 Key / 热 Key 场景工具
+* `generate_bigkey_scenario`, `scan_bigkeys`, `generate_hotkey_scenario`, `scan_hotkeys`, `cleanup_scenario_keys`
+
+## 大 Key / 热 Key 一键体验流程
+
+建议在测试实例按以下顺序完成闭环体验：
+
+1. 构造场景数据
+   - 大 key：调用 `generate_bigkey_scenario`，使用测试前缀（如 `mcp:scenario:bigkey:`）。
+   - 热 key：调用 `generate_hotkey_scenario`，使用专用 key（如 `mcp:scenario:hotkey:main`）。
+2. 扫描识别
+   - 大 key 识别：调用 `scan_bigkeys`，并设置明确的 `match` 前缀。
+   - 热 key 识别：调用 `scan_hotkeys`，使用同样前缀。
+3. 验证指标
+   - 查看响应中的 `metrics.top_bigkeys`、`metrics.top_hotkeys` 和阈值信息。
+4. 清理现场
+   - 先执行 `cleanup_scenario_keys` 且 `dry_run=true`，确认后再执行 `dry_run=false`。
+
+## 风险与安全说明
+
+- 场景工具默认用于测试环境，不建议直接在生产实例执行。
+- 构造和扫描工具默认开启 `safe_mode`，用于限制参数与作用范围。
+- `safe_mode` 下禁止全量通配（例如 `match=*`），必须提供明确前缀。
+- 请避免在生产实例上执行高负载场景构造。
+
 ## 配置选项
 
 ### 环境变量
