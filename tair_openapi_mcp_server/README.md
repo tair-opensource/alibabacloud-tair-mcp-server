@@ -89,6 +89,19 @@ Replace the credentials with your actual Alibaba Cloud access keys.
 | `TAIR_MCP_LOG_LEVEL` | Log level (DEBUG, INFO, WARNING, ERROR, CRITICAL) | `INFO` | No |
 | `TAIR_MCP_LOG_FILE` | Optional log file path | - | No |
 
+## Testing
+
+```bash
+# install test deps
+pip install -e .[dev]
+
+# fast suite (mock/contract)
+pytest -m "not integration"
+
+# real OpenAPI integration suite (explicitly enabled)
+RUN_OPENAPI_INTEGRATION_TESTS=1 pytest -m integration tair_openapi_mcp_server/tests/integration
+```
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.

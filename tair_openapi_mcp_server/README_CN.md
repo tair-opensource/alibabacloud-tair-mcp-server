@@ -89,6 +89,19 @@ uv pip install -e .
 | `TAIR_MCP_LOG_LEVEL` | 日志级别（DEBUG, INFO, WARNING, ERROR, CRITICAL） | `INFO` | 否 |
 | `TAIR_MCP_LOG_FILE` | 可选的日志文件路径 | - | 否 |
 
+## 测试
+
+```bash
+# 安装测试依赖
+pip install -e .[dev]
+
+# 快速测试（mock/contract）
+pytest -m "not integration"
+
+# 真实 OpenAPI 集成测试（需显式开启）
+RUN_OPENAPI_INTEGRATION_TESTS=1 pytest -m integration tair_openapi_mcp_server/tests/integration
+```
+
 ## 贡献
 
 欢迎贡献！请随时提交 Pull Request。
@@ -108,4 +121,3 @@ uv pip install -e .
 ## 许可证
 
 本项目采用 Apache License 2.0 许可证 - 详情请参阅 [LICENSE](../LICENSE) 文件。
-

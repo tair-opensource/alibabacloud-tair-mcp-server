@@ -134,6 +134,19 @@ Use the following sequence in a test instance to get a full experience:
 | `TAIR_MCP_LOG_LEVEL` | Log level (DEBUG, INFO, WARNING, ERROR, CRITICAL) | `INFO` | No |
 | `TAIR_MCP_LOG_FILE` | Optional log file path | - | No |
 
+## Testing
+
+```bash
+# install test deps
+pip install -e .[dev]
+
+# fast suite (default for PR/local without credentials)
+pytest -m "not integration"
+
+# real backend integration suite (explicitly enabled)
+RUN_TAIR_INTEGRATION_TESTS=1 pytest -m integration tair_mcp_server/tests/integration
+```
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.

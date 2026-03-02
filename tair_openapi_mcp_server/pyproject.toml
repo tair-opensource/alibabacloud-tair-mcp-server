@@ -20,6 +20,11 @@ dependencies = [
 [project.scripts]
 tair-openapi-mcp-server = "tair_openapi_mcp_server.main:cli"
 
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 
